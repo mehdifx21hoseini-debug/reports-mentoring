@@ -35,13 +35,8 @@
 .academy-guide .lesson-btn.gold:hover {background:#23496c;border-color:#23496c;}
 .academy-guide .lesson-btn.outline {background:#fffaf0;color:#57401f;border-color:#c5ab7c;}
 .academy-guide .lesson-btn.outline:hover {background:#f1e4c9;}
-.lead-photo {
-  overflow:hidden;
-  border-radius:14px;
-  background:#ebe5d7;
-  border:1px solid #e1dace;
-}
-.lead-photo img {width:100%;height:auto;aspect-ratio:1.53;object-fit:cover;display:block;}
+
+
 .guide-paths {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-block:22px 10px;}
 .guide-path {
   display:grid;
@@ -101,7 +96,7 @@
 .academy-contact a:hover {color:#142640;background:#f4ead5;}
 @media (max-width:760px) {
   .hero-layout,.training-section {grid-template-columns:1fr;}
-  .lead-photo img {aspect-ratio:1.85;}
+
   .lesson-hero h1 {font-size:clamp(2.4rem,8vw,3.8rem);}
   .training-copy .chapter-nav {gap:5px;}
 }
@@ -124,7 +119,7 @@
 .lesson-hero h1 {font-size:clamp(2.4rem,4.6vw,4.25rem);margin-bottom:10px;}
 .hero-intro > p:not(.lesson-kicker) {max-width:49ch;}
 .hero-actions {margin-top:12px;}
-.lead-photo img {aspect-ratio:1.9;max-height:315px;}
+
 .guide-paths {margin-block:14px 8px;gap:8px;}
 .guide-path {grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr) 22px;gap:9px;}
 .guide-path img {aspect-ratio:900 / 430;object-fit:contain;background:#eef3ed;}
@@ -143,9 +138,83 @@
 @media (max-width:760px) {
   .hero-layout {gap:12px;}
   .lesson-hero h1 {font-size:clamp(2.2rem,7.5vw,3.55rem);}
-  .lead-photo img {aspect-ratio:2.08;max-height:260px;}
+
 }
 @media (max-width:650px) {
   .guide-path {grid-template-columns:1fr;gap:0;}
   .guide-path p {font-size:.76rem;}
+}
+
+/* Use real tutorial frames as the visual entry points. */
+:root {
+  --lesson-paper:#f6f8fb;
+  --lesson-ink:#18304b;
+  --lesson-blue:#185887;
+  --lesson-muted:#53647a;
+  --lesson-line:#dae4ee;
+  --lesson-gold:#ae8849;
+}
+.guide-cover {
+  padding:clamp(13px,3vw,30px);
+  border:1px solid #d5e0ec;
+  border-radius:15px;
+  background:#eaf1f8;
+}
+.guide-masthead .hero-layout {display:block;}
+.guide-masthead .hero-intro {text-align:center;}
+.guide-masthead .lesson-kicker,.guide-masthead .hero-actions {justify-content:center;}
+.guide-masthead h1 {font-size:clamp(2rem,4.2vw,3.8rem);color:#152f4c;line-height:1.21;}
+.guide-masthead .hero-intro > p:not(.lesson-kicker) {max-width:65ch;margin-inline:auto;}
+.guide-masthead .hero-actions {margin-top:9px;}
+.guide-cover .guide-paths {margin:14px 0 0;gap:12px;}
+.guide-cover .guide-path {
+  grid-template-columns:minmax(0,1fr) 28px;
+  gap:0;
+  background:#fff;
+  border-color:#cddbe7;
+  box-shadow:0 4px 12px #1638580c;
+}
+.guide-cover .guide-path:hover {background:#fff;border-color:#7896ac;}
+.guide-cover .guide-path img {
+  grid-column:1/-1;
+  aspect-ratio:900 / 430;
+  object-fit:contain;
+}
+.guide-cover .guide-path > div {padding:9px 13px;}
+.guide-cover .guide-path h2 {font-size:clamp(.97rem,1.9vw,1.35rem);}
+.guide-cover .guide-path i {display:block;}
+.guide-masthead .lesson-btn.gold {background:#1b527e;border-color:#1b527e;}
+.guide-masthead .lesson-btn.gold:hover {background:#133d5e;border-color:#133d5e;}
+.training-section {
+  background:#f8fbff;
+  border-color:#d6e3ef;
+}
+.training-copy .chapter {border-color:#d7e4f0;}
+.broker-panel,.action-panel,.transfer-section .transfer-grid > div {
+  background:#f0f5fb;border-color:#d9e3ed;
+}
+.network-section {
+  background:#f1f7f5;
+  border-color:#c9e0dc;
+}
+.wallet-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,.64fr);
+  gap:14px;
+  align-items:start;
+}
+.wallet-screen img {
+  max-height:285px;
+  width:100%;
+  object-fit:contain;
+  background:#12253e;
+}
+@media (max-width:650px) {
+  .guide-cover .guide-paths {gap:6px;margin-top:10px;}
+  .guide-cover .guide-path {grid-template-columns:minmax(0,1fr);}
+  .guide-cover .guide-path i {display:none;}
+  .guide-cover .guide-path > div {padding:6px;}
+  .guide-cover .guide-path p {font-size:.72rem;}
+  .wallet-layout {grid-template-columns:1fr;}
+  .wallet-screen img {max-height:310px;}
 }
