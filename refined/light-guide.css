@@ -117,3 +117,35 @@
   .transfer-section .transfer-grid > div {max-width:none;}
 }
 .page-id-3666 .academy-contact {margin-bottom:40px;}
+
+/* The first screen prioritizes the two transfer paths and the lesson. */
+.page-id-3666 .academy-guide {padding-top:18px;}
+.hero-layout {gap:clamp(16px,3vw,42px);}
+.lesson-hero h1 {font-size:clamp(2.4rem,4.6vw,4.25rem);margin-bottom:10px;}
+.hero-intro > p:not(.lesson-kicker) {max-width:49ch;}
+.hero-actions {margin-top:12px;}
+.lead-photo img {aspect-ratio:1.9;max-height:315px;}
+.guide-paths {margin-block:14px 8px;gap:8px;}
+.guide-path {grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr) 22px;gap:9px;}
+.guide-path img {aspect-ratio:900 / 430;object-fit:contain;background:#eef3ed;}
+.guide-path p {font-size:.86rem;}
+.lesson-nav {margin-top:8px;}
+.training-section {margin-top:12px;padding:clamp(12px,2.2vw,25px);}
+.lesson-section:not(.training-section) {padding-block:clamp(20px,2.8vw,33px);}
+.lesson-section h2 {margin-bottom:12px;}
+.steps li {padding-block:10px;}
+.steps li:not(:last-child)::after {top:39px;bottom:-9px;}
+.steps li:first-child::after {top:32px;}
+.transfer-check {margin:0 0 10px;padding:2px 3px;}
+.transfer-check h3 {margin-bottom:5px;}
+.transfer-check ul {padding-inline-start:18px;color:var(--lesson-muted);line-height:1.75;}
+.transfer-check li + li {margin-top:4px;}
+@media (max-width:760px) {
+  .hero-layout {gap:12px;}
+  .lesson-hero h1 {font-size:clamp(2.2rem,7.5vw,3.55rem);}
+  .lead-photo img {aspect-ratio:2.08;max-height:260px;}
+}
+@media (max-width:650px) {
+  .guide-path {grid-template-columns:1fr;gap:0;}
+  .guide-path p {font-size:.76rem;}
+}
