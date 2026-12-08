@@ -67,6 +67,11 @@ if (lessonNav && lesson) {
 
   window.addEventListener("scroll", scheduleSectionNav, { passive: true });
   window.addEventListener("resize", scheduleSectionNav);
+  window.addEventListener("hashchange", scheduleSectionNav);
+  if ("ResizeObserver" in window) {
+    const sectionResize = new ResizeObserver(scheduleSectionNav);
+    sectionResize.observe(lesson);
+  }
   scheduleSectionNav();
 }
 
