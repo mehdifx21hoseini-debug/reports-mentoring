@@ -1,0 +1,107 @@
+.page-id-3666 .guide-chapters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-block-start: 10px;
+}
+.page-id-3666 :is(.guide-chapters, .guide-art, .guide-network) button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .55rem;
+  padding: .5rem .7rem;
+  min-height: 42px;
+  background: #f0f7ff;
+  color: #004689;
+  border: 1px solid #d6e5f3;
+  border-radius: 6px;
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 650;
+  text-align: start;
+}
+.page-id-3666 :is(.guide-chapters, .guide-art, .guide-network) button:hover {
+  background: #fffbf5;
+  border-color: #d2ad67;
+}
+.page-id-3666 [data-guide-jump] bdi {
+  color: #76541b;
+  white-space: nowrap;
+}
+.page-id-3666 :is(.guide-art, .guide-network) {
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid #dbe5ed;
+  background: #f0f7ff;
+}
+.page-id-3666 .guide-art {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: center;
+}
+.page-id-3666 :is(.guide-art, .guide-network) img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.45;
+  height: auto;
+  object-fit: cover;
+  background: #142338;
+}
+.page-id-3666 :is(.guide-art, .guide-network) figcaption {
+  padding: 12px 16px;
+  text-align: start;
+}
+.page-id-3666 .guide-network {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  background: #fffbf5;
+  border-color: #d2ad67;
+}
+.page-id-3666 .guide-network figcaption strong {
+  color: #004689;
+  font-size: 1.08rem;
+}
+.page-id-3666 .guide-network figcaption p {
+  margin-block: 4px 10px;
+  line-height: 1.8;
+}
+@media (max-width: 600px) {
+  .page-id-3666 .guide-network {
+    grid-template-columns: 1fr;
+  }
+  .page-id-3666 .guide-art {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+  .page-id-3666 .guide-art figcaption {
+    padding: 5px;
+  }
+  .page-id-3666 .guide-chapters button {
+    font-size: .8rem;
+  }
+}
+.page-id-3666 .guide-screen {
+  width: 100%;
+  border: 1px solid #d6e5f3;
+  border-radius: 6px;
+  color: #004689;
+  background: #f0f7ff;
+}
+.page-id-3666 .guide-screen summary {
+  cursor: pointer;
+  padding: .55rem .85rem;
+  font-weight: 650;
+}
+.page-id-3666 .guide-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0 0 6px 6px;
+}
+.page-id-3666 :is(.guide-art, .guide-network) img {
+  aspect-ratio: 1.85;
+  object-fit: contain;
+  background: #0c1525;
+}
