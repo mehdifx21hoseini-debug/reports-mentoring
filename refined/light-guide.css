@@ -218,3 +218,72 @@
   .wallet-layout {grid-template-columns:1fr;}
   .wallet-screen img {max-height:310px;}
 }
+
+/* Motion describes the direction of funds and feedback from the video controls. */
+.route-flow {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  flex-wrap:wrap;
+}
+.route-flow > span:not(.route-arrow) {font-size:inherit;}
+.route-arrow {
+  display:inline-block;
+  color:#216d58;
+  font:700 1rem/1 system-ui,sans-serif;
+}
+.academy-guide .chapter[aria-current="true"] {
+  border-color:#4c846e;
+  background:#e9f5ef;
+  color:#164e3e;
+}
+.academy-guide .chapter[aria-current="true"] bdi {
+  color:#215d4b;
+  border-color:#a1c9b9;
+}
+.market-glossary {margin-top:13px;}
+.market-glossary dl {
+  margin:8px 0 0;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px;
+}
+.market-glossary dl > div {
+  padding:9px 11px;
+  border-inline-start:2px solid #94b5a7;
+  background:#fff;
+}
+.market-glossary dt {color:var(--lesson-ink);font-weight:770;}
+.market-glossary dd {margin:3px 0 0;color:var(--lesson-muted);line-height:1.75;}
+@media (prefers-reduced-motion:no-preference) {
+  .guide-cover .guide-path {
+    transition:border-color .18s ease, box-shadow .18s ease, translate .18s ease;
+  }
+  .guide-cover .guide-path:is(:hover,:focus-visible) {
+    translate:0 -2px;
+    box-shadow:0 6px 16px #1638581c;
+  }
+  .guide-path:is(.motion-enter,:hover,:focus-visible) .route-arrow {
+    animation:transfer-direction .65s ease-out 1;
+  }
+  .academy-guide [data-guide-motion]:not(.guide-path).motion-enter {
+    animation:lesson-enter .36s ease-out 1;
+  }
+  .academy-guide :is(.interface-example,.lesson-faq details)[open] > :is(figure,div) {
+    animation:lesson-enter .22s ease-out 1;
+  }
+  .academy-guide .chapter {transition:background .16s ease,border-color .16s ease;}
+}
+@keyframes transfer-direction {
+  0%,100% {transform:translateX(0);}
+  52% {transform:translateX(-4px);}
+}
+@keyframes lesson-enter {
+  from {transform:translateY(4px);}
+  to {transform:translateY(0);}
+}
+@media (max-width:480px) {
+  .market-glossary dl {grid-template-columns:1fr;}
+  .route-flow {gap:3px;}
+  .route-arrow {font-size:.76rem;}
+}
