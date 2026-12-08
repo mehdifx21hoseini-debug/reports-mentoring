@@ -20,3 +20,39 @@ document.addEventListener("click", (event) => {
   event.stopImmediatePropagation();
   location.assign(new URL("dashboard/", academy));
 }, true);
+
+const mobileMenu = document.querySelector(".mobile-nav");
+const menuButton = document.querySelector(".wd-header-mobile-nav a");
+const backdrop = document.querySelector(".wd-close-side");
+
+if (mobileMenu && menuButton && backdrop) {
+  function setMenuOpen(open) {
+    mobileMenu.classList.toggle("wd-opened", open);
+    backdrop.classList.toggle("wd-close-side-opened", open);
+    menuButton.setAttribute("aria-expanded", String(open));
+  }
+
+  menuButton.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    setMenuOpen(!mobileMenu.classList.contains("wd-opened"));
+  });
+  backdrop.addEventListener("click", () => {
+    if (mobileMenu.classList.contains("wd-opened")) setMenuOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && mobileMenu.classList.contains("wd-opened")) {
+      setMenuOpen(false);
+      menuButton.focus();
+    }
+  });
+  mobileMenu.querySelectorAll(".wd-nav-opener").forEach((opener) => {
+    opener.addEventListener("click", (event) => {
+      event.stopPropagation();
+      opener.classList.toggle("wd-active");
+      const submenu = opener.parentElement.querySelector(":scope > ul");
+      if (submenu) submenu.hidden = !opener.classList.contains("wd-active");
+      if (submenu) submenu.style.display = submenu.hidden ? "none" : "block";
+    });
+  });
+}
