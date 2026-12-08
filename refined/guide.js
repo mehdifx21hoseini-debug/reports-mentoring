@@ -123,3 +123,27 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
   }, { threshold: 0.3 });
   document.querySelectorAll("[data-guide-motion]").forEach(element => entrance.observe(element));
 }
+
+const transferStages = [...document.querySelectorAll("[data-transfer-stage]")];
+if (transferStages.length && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  function playTransfer(stage) {
+    if (!stage) return;
+    stage.classList.remove("is-transferring");
+    requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add("is-transferring")));
+  }
+
+  if ("IntersectionObserver" in window) {
+    const stageVisibility = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        playTransfer(entry.target);
+        stageVisibility.unobserve(entry.target);
+      }
+    }, { threshold: 0.4 });
+    transferStages.forEach(stage => stageVisibility.observe(stage));
+  }
+
+  document.querySelectorAll("[data-transfer-replay]").forEach(button => {
+    button.addEventListener("click", () => playTransfer(button.closest(".transfer-demo")?.querySelector("[data-transfer-stage]")));
+  });
+}
