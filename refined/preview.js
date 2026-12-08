@@ -32,11 +32,12 @@ if (mobileMenu && menuButton && backdrop) {
     menuButton.setAttribute("aria-expanded", String(open));
   }
 
-  menuButton.addEventListener("click", (event) => {
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".wd-header-mobile-nav a")) return;
     event.preventDefault();
-    event.stopPropagation();
+    event.stopImmediatePropagation();
     setMenuOpen(!mobileMenu.classList.contains("wd-opened"));
-  });
+  }, true);
   backdrop.addEventListener("click", () => {
     if (mobileMenu.classList.contains("wd-opened")) setMenuOpen(false);
   });
