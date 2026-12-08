@@ -85,8 +85,6 @@
 .network-section {background:#f8f2e5;border-color:#dfd2b8;}
 .network-grid {align-items:center;}
 .network-grid .interface-example {margin-top:9px;}
-.connection-photo {border-radius:8px;overflow:hidden;background:#ece6da;}
-.connection-photo img {display:block;width:100%;height:auto;aspect-ratio:1.72;object-fit:cover;}
 .broker-panel,.action-panel {
   background:#f2eee5;
   border-color:#ded5c3;
@@ -117,6 +115,5 @@
   .guide-path p {font-size:.77rem;}
   .transfer-section .transfer-grid {grid-template-columns:1fr;}
   .transfer-section .transfer-grid > div {max-width:none;}
-  .connection-photo img {aspect-ratio:1.9;}
 }
 .page-id-3666 .academy-contact {margin-bottom:40px;}
