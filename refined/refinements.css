@@ -1,0 +1,52 @@
+/* Refinements scoped to this page's content. The theme sets the layout and palette. */
+.page-id-3666 #post-3666 .hero-box {
+  box-shadow: 0 8px 26px rgb(0 0 0 / 14%);
+}
+.page-id-3666 #post-3666 .elementor-widget-text-editor p {
+  line-height: 1.9;
+}
+.page-id-3666 #post-3666 .elementor-widget-text-editor p + p {
+  margin-block-start: .55em;
+}
+.page-id-3666 #post-3666 .elementor-video {
+  border-radius: 8px;
+}
+.page-id-3666 #post-3666 .e-n-accordion-item-title-text {
+  line-height: 1.75;
+}
+.page-id-3666 .comment-content p {
+  line-height: 1.9;
+}
+.page-id-3666 :is(a, button, summary, input, textarea):focus-visible {
+  outline: 2px solid #9a741f;
+  outline-offset: 3px;
+}
+@media (max-width: 480px) {
+  .page-id-3666 #post-3666 .hero-title {
+    line-height: 1.65;
+  }
+}
+@font-face {
+  font-family: yekanBakh;
+  src: url("fonts/yekan-bakh.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: woodmart-font;
+  src: url("fonts/woodmart.woff2") format("woff2");
+  font-display: block;
+}
+@font-face {
+  font-family: "Font Awesome 5 Free";
+  src: url("fonts/fa-regular-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: block;
+}
+@font-face {
+  font-family: "Font Awesome 5 Free";
+  src: url("fonts/fa-solid-900.woff2") format("woff2");
+  font-weight: 900;
+  font-display: block;
+}
