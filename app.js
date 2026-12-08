@@ -12,7 +12,7 @@ const media=`<button class="hero-media" type="button" data-video aria-label="پ�
 const hero=theme==='premium'?`<section class="hero wrap"><div class="hero-copy">${eyebrow('آموزش مالی آکادمی سبحان صمدی')}<h1>${titles[theme]}</h1><p>${intro}</p><div class="actions"><a class="button primary" href="#guide">شروع راهنما <span>↙</span></a><button type="button" class="button quiet" data-video>◁ تماشای ویدیو</button></div></div><div class="premium-art">${image('hero','ترکیب تزئینی گوشی، کارت و حلقه‌های فلزی')}</div></section>`:theme==='fintech'?`<section class="hero wrap">${eyebrow('آکادمی سبحان صمدی / راهنمای بروکر')}<div class="hero-copy"><h1>${titles[theme]}</h1><p>${intro}</p></div><aside class="network-summary"><span class="status-dot"></span><strong>شبکهٔ مبدأ = شبکهٔ مقصد</strong><small>پیش از تأیید، شبکه را در هر دو سمت بررسی کنید.</small></aside></section>`:`<section class="hero wrap"><div class="hero-copy">${eyebrow('آموزش تصویری آکادمی سبحان صمدی')}<h1>${titles[theme]}</h1><p>${intro}</p><a class="button primary" href="#guide">مشاهدهٔ مراحل ↓</a></div>${media}</section>`;
 const faqHTML=faq.map(([q,a])=>`<details><summary>${q}<span>+</span></summary><p>${a}</p></details>`).join('');
 root.innerHTML=`
-<header><div class="top wrap"><a class="brand" href="../" aria-label="صفحهٔ مقایسه"><span class="brand-mark" aria-hidden="true"></span><span>آکادمی سبحان صمدی</span></a><nav aria-label="فهرست صفحه">${mainLinks}</nav><a class="switch" href="../">مقایسهٔ طرح‌ها <span>↗</span></a></div></header>
+<header><div class="top wrap"><a class="brand" href="../index.html" aria-label="صفحهٔ مقایسه"><span class="brand-mark" aria-hidden="true"></span><span>آکادمی سبحان صمدی</span></a><nav aria-label="فهرست صفحه">${mainLinks}</nav><a class="switch" href="../index.html">مقایسهٔ طرح‌ها <span>↗</span></a></div></header>
 <main>
 ${hero}
 <section id="guide" class="guide wrap">
@@ -27,7 +27,7 @@ ${hero}
 <section id="faq" class="faq wrap"><div>${eyebrow('پشتیبانی آموزش')}<h2>سوالات متداول</h2></div><div class="faq-list">${faqHTML}</div></section>
 <section class="contact wrap"><div><h2>ثبت‌نام و پشتیبانی</h2><p>مسیر معرفی آکادمی شامل راهنمایی فارسی، مدیر حساب و پیگیری درخواست‌هاست.</p><p><a href="tel:+989121575569">تماس با آکادمی · ۰۹۱۲۱۵۷۵۵۶۹</a></p></div><div class="actions"><a class="button primary" href="${register}">صفحهٔ معرفی بروکر ↗</a><a class="button quiet" href="https://t.me/sobhansforex">تلگرام آکادمی ↗</a></div></section>
 </main>
-<footer><div class="wrap footer"><a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span> آکادمی سبحان صمدی</a><div><a href="${source}">صفحهٔ فعلی و دیدگاه‌ها ↗</a><a href="mailto:support@wmmarkets.com">ایمیل پشتیبانی بروکر</a></div><small>${names[theme]} · پیش‌نمایش طراحی</small></div></footer>
+<footer><div class="wrap footer"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span> آکادمی سبحان صمدی</a><div><a href="${source}">صفحهٔ فعلی و دیدگاه‌ها ↗</a><a href="mailto:support@wmmarkets.com">ایمیل پشتیبانی بروکر</a></div><small>${names[theme]} · پیش‌نمایش طراحی</small></div></footer>
 <dialog id="lightbox"><div class="dialog-bar"><span id="dialog-title"></span><button aria-label="بستن" type="button">×</button></div><div id="dialog-content"></div></dialog>`;
 let selected='usdt';
 let mode='deposit';
