@@ -85,11 +85,12 @@ if (gallery?.showModal) {
     const thumbnail = link.closest(".frame")?.querySelector("img");
     if (!thumbnail) return;
     event.preventDefault();
+    event.stopImmediatePropagation();
     galleryImage.src = link.href;
     galleryImage.alt = thumbnail.alt;
     galleryCaption.textContent = thumbnail.alt;
     gallery.showModal();
-  });
+  }, true);
   gallery.addEventListener("click", event => {
     if (event.target === gallery) gallery.close();
   });
