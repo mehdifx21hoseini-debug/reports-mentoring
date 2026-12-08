@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مقایسهٔ طرح‌ها | آکادمی سبحان صمدی</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{--paper:#f6f3eb}.index-head{padding-block:58px 25px}.index-head h1{font-size:clamp(2.4rem,5vw,4.7rem)}.index-head p:last-child{margin-top:12px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;padding:12px 0 30px}.card{display:flex;flex-direction:column;background:#fffdf7;border:1px solid var(--stroke);border-radius:8px;overflow:hidden}.card>img{aspect-ratio:1.75;object-fit:cover;object-position:top;border-bottom:1px solid var(--stroke);background:#e8e1d3}.card-copy{padding:16px;flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.card h2{font-size:1.45rem}.card p{font-size:.89rem}.card .button{margin-top:auto}.index-actions{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:32px}.compare{padding-block:15px 40px}.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.frames iframe{width:100%;height:650px;border:1px solid var(--stroke);background:white}.frames p{text-align:center}.report-list{display:flex;gap:10px;flex-wrap:wrap}.report-list a{font-size:.9rem}.compare[hidden]{display:none}@media(max-width:850px){.frames{grid-template-columns:1fr}.frames iframe{height:570px}}@media(max-width:680px){.cards{grid-template-columns:1fr}.index-head{padding-top:33px}}
+</style></head>
+<body><header><div class="top wrap"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span> آکادمی سبحان صمدی</a></div></header>
+<main class="wrap"><div class="index-head"><p class="eyebrow">بازطراحی صفحهٔ واریز و برداشت</p><h1>سه طرح برای یک آموزش</h1><p>پیش‌نمایش تعاملی هر طرح را باز کنید یا هر سه را کنار هم مقایسه کنید.</p></div>
+<div class="cards">
+<article class="card"><img src="assets/concept-01.webp" alt="نمای طرح روشن و مینیمال"><div class="card-copy"><h2>مینیمال ممتاز</h2><p>چیدمان تحریریه‌ای، مسیر پیوسته و فهرست روش‌ها کنار مراحل.</p><a class="button primary" href="concept-01/">باز کردن طرح ↗</a></div></article>
+<article class="card"><img src="assets/concept-02.webp" alt="نمای طرح تیرهٔ مالی"><div class="card-copy"><h2>فین‌تک مدرن</h2><p>کارت‌های انتخاب روش و یک پنل برای بررسی و مقایسهٔ مراحل.</p><a class="button primary" href="concept-02/">باز کردن طرح ↗</a></div></article>
+<article class="card"><img src="assets/concept-03.webp" alt="نمای طرح آموزش تصویری"><div class="card-copy"><h2>آموزش تصویری</h2><p>ویدیو در ابتدای صفحه و تصاویر بزرگ با حرکت بین مراحل.</p><a class="button primary" href="concept-03/">باز کردن طرح ↗</a></div></article>
+</div>
+<div class="index-actions"><button type="button" class="button quiet" id="compare-button" aria-expanded="false" aria-controls="compare">مقایسهٔ کنار هم ↓</button></div>
+<section class="compare" id="compare" hidden><div class="frames"></div></section>
+</main><script>
+const control=document.querySelector('#compare-button'), comparison=document.querySelector('#compare');
+control.addEventListener('click',()=>{
+ comparison.hidden=!comparison.hidden;
+ control.setAttribute('aria-expanded',String(!comparison.hidden));
+ if(!comparison.hidden){
+  if(!comparison.querySelector('iframe')){
+   const names=['مینیمال ممتاز','فین‌تک مدرن','آموزش تصویری'];
+   comparison.querySelector('.frames').innerHTML=names.map((name,i)=>`<div><p>${name}</p><iframe title="${name}" src="concept-0${i+1}/"></iframe></div>`).join('');
+  }
+  comparison.scrollIntoView({block:'start'});
+ }
+});
+</script><script>for(const link of document.querySelectorAll("a[download]")){fetch(link.href,{method:"HEAD"}).then(response=>{if(!response.ok)link.hidden=true}).catch(()=>{link.hidden=true})}</script></body></html>
