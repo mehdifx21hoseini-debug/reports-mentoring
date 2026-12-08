@@ -82,26 +82,28 @@
     font-size: .8rem;
   }
 }
-.page-id-3666 .guide-screen {
-  width: 100%;
-  border: 1px solid #d6e5f3;
-  border-radius: 6px;
-  color: #004689;
-  background: #f0f7ff;
+.page-id-3666 .guide-art {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
 }
-.page-id-3666 .guide-screen summary {
-  cursor: pointer;
-  padding: .55rem .85rem;
-  font-weight: 650;
-}
-.page-id-3666 .guide-screen img {
+.page-id-3666 .guide-frame-link {
   display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 0 0 6px 6px;
+  background: #f3f5f7;
 }
-.page-id-3666 :is(.guide-art, .guide-network) img {
-  aspect-ratio: 1.85;
-  object-fit: contain;
-  background: #0c1525;
+.page-id-3666 .guide-frame-link img {
+  height: auto;
+  aspect-ratio: auto;
+}
+.page-id-3666 .guide-art figcaption strong {
+  color: #004689;
+}
+.page-id-3666 .guide-art figcaption p {
+  margin-block: 4px 10px;
+}
+@media (max-width: 600px) {
+  .page-id-3666 .guide-art {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page-id-3666 .guide-art figcaption {
+    padding: 10px 12px;
+  }
 }
